@@ -86,13 +86,13 @@ if [ -f "$SETTINGS" ] && have python3; then
   else note "$drift"; fi
 fi
 
-# Codex review model. The rulebook needs gpt-6-astra, and a Codex update has
+# Codex review model. The rulebook needs gpt-6.3-astra, and a Codex update has
 # changed this line before. Checked only where Codex is set up.
 CODEX_CFG="$HOME/.codex/config.toml"
 if [ -f "$CODEX_CFG" ]; then
   codex_model="$(sed -n 's/^model[[:space:]]*=[[:space:]]*"\(.*\)".*/\1/p' "$CODEX_CFG" | head -1)"
-  if [ "$codex_model" = "gpt-6-astra" ]; then pass "Codex review model is gpt-6-astra"
-  else note "Codex model is '${codex_model:-unset}', the rulebook expects gpt-6-astra (edit the model line in $CODEX_CFG)"; fi
+  if [ "$codex_model" = "gpt-6.3-astra" ]; then pass "Codex review model is gpt-6.3-astra"
+  else note "Codex model is '${codex_model:-unset}', the rulebook expects gpt-6.3-astra (edit the model line in $CODEX_CFG)"; fi
 fi
 
 # ── Custom skills ─────────────────────────────────────────────
