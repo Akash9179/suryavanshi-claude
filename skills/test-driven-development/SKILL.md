@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: Use when implementing logic that computes, stores or decides, or a bug fix, before writing implementation code
 ---
 
 # Test-Driven Development (TDD)
@@ -15,34 +15,16 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
+**Use it for** anything that computes, stores or decides: data rules, calculations, sync jobs, security and database rules, bug fixes, and refactors of that logic.
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+**Exempt, no need to ask:** visual changes, wording, design mock-ups, one-off data pulls, throwaway prototypes, generated code and configuration files.
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
-## The Iron Law
+## The rule
 
-```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
-```
-
-Write code before the test? Delete it. Start over.
-
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-
-Implement fresh from tests. Period.
+Write the failing test before the production code. If the code came first, delete it and write it again
+from the test. Code that exists already shapes the test to fit it, so a kept copy defeats the test.
 
 ## Red-Green-Refactor
 
@@ -112,7 +94,7 @@ Vague name, tests mock not code
 
 ### Verify RED - Watch It Fail
 
-**MANDATORY. Never skip.**
+Run the test and read the failure before you write any code. A test you did not see fail can pass for the wrong reason.
 
 ```bash
 npm test path/to/test.test.ts
@@ -166,8 +148,6 @@ Over-engineered
 Don't add features, refactor other code, or "improve" beyond the test.
 
 ### Verify GREEN - Watch It Pass
-
-**MANDATORY.**
 
 ```bash
 npm test path/to/test.test.ts
@@ -317,4 +297,4 @@ Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+The only exemptions are the ones listed under When to Use.

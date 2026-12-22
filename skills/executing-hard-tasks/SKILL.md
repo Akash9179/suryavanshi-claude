@@ -41,8 +41,6 @@ While working, compare what you were told with what you find. **If the repo cont
 - Verify at the behavior layer: exercise the flow you changed, not just the compiler or a re-read of your diff.
 - Report what you ran and what it output. If a check fails, the status is not done — say so plainly.
 
-**REQUIRED BACKGROUND:** superpowers:verification-before-completion (evidence before claims), superpowers:systematic-debugging (when a check fails and you don't know why).
-
 ## Decide what to do next
 
 - Evidence and instruction agree, action reversible → act; don't ask.

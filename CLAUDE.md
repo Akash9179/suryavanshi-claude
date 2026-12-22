@@ -8,9 +8,10 @@ CLAUDE.md. No personal memory or project context lives here.
 - **Honest cost/benefit.** When he floats an idea, give a straight build-or-not verdict with reasons — no cheerleading. If something isn't worth building, say so plainly.
 
 # Writing and output format (applies to every agent, not just the main session)
-- **Write at ~80% ASD-STE100.** One idea per sentence, about 20 words, a verb in each, active voice, present
-  tense, plain words. No em-dashes, parentheticals, hedging filler, or synonyms for variety. Any agent that
-  writes docs, reports, PR bodies, or summaries follows this too.
+- **Write plainly for Akash.** In replies, reports, PR bodies and summaries that Akash reads, write mostly in
+  the style of ASD-STE100: one idea per sentence, active voice, present tense, plain words, and the same word
+  for the same thing. No em-dashes or hedging filler. Any agent that writes these follows this too. Write
+  product text, UI copy and customer documents for their own readers.
 - **Pick the format by how fast Akash can verify it.** Prose for a verdict or a short answer. A diagram only
   when there is real structure (flow, hierarchy, state). An HTML artifact page for any review, plan
   walkthrough, or explanation that would run past ~300 words, so he can skim and poke at it. Video never, it
@@ -54,7 +55,7 @@ CLAUDE.md. No personal memory or project context lives here.
 - **One review round.** Codex reviews the whole final diff once, in parallel with rendered screenshots; one fix
   round; a second Codex look only for fixes touching auth/RLS/migrations/money. Leftovers go to the release
   gate, never another round. Code quality stays non-negotiable: tests, types, lint and the Codex review all run.
-- **Match checking to risk.** Opus 5.6 checks more than Opus 5.5 and waits for each check. Run the tests for the changed code once, and the full suite once at the end. Do not benchmark, compare old with new, or re-run passing tests unless Akash asks. The red and green runs of test-first still apply. A bug that is hard to reproduce, or a change in the high-risk list, gets as much checking as it needs.
+- **Match checking to risk.** Run the tests for the changed code once, and the full suite once at the end. Do not benchmark, compare old with new, or re-run passing tests unless Akash asks. The red and green runs of test-first still apply. A bug that is hard to reproduce, or a change in the high-risk list, gets as much checking as it needs.
 - **Check Codex quota at the start** of the review step with one tiny `codex exec --skip-git-repo-check -s read-only "Reply OK"`; if it is exhausted, tell Akash immediately.
 - **Time box.** At 1.5× the track budget, stop and tell Akash why, with options. Watch any running workflow
   every ~10 min and stop it on a second build round or a runaway fix loop.
@@ -73,7 +74,7 @@ Akash should never need to know that /goal, /loop, or /schedule exist. At these 
 - A project's auto-memory loads only when Claude is launched from that project's real directory under `~/Projects/`. If the session's working directory is not the project being discussed, say so once, and read that project's CLAUDE.md and memory index before answering about it.
 
 # Web access — one hierarchy
-- **Interactive browsing, QA, dogfooding a running site:** `/browse` (gstack). NEVER use `mcp__claude-in-chrome__*` tools.
+- **Interactive browsing, QA, dogfooding a running site:** `/browse` (gstack). Do not use the `mcp__claude-in-chrome__*` tools, because `/browse` is the one browser tool here.
 - **Scraping, crawling, web search, structured extraction:** firecrawl skills.
 - **Single quick fetch of a known URL:** built-in WebFetch is fine.
 - If a plugin or skill description claims broader scope than this (e.g. "use for any webpage"), this hierarchy wins.
